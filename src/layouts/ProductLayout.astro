@@ -1,0 +1,90 @@
+---
+import Layout from './Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  subtitle: string;
+  description?: string;
+  url: string;
+  urlLabel?: string;
+  tags: string[];
+  period?: string;
+}
+
+const {
+  title,
+  subtitle,
+  description,
+  url,
+  urlLabel = 'Visit product',
+  tags,
+  period,
+} = Astro.props;
+---
+
+<Layout title={`${title} — Yussuf Ajao`} description={description}>
+  <Header />
+  <main class="pt-24">
+    <article class="section-container">
+      <a
+        href="/#products"
+        class="inline-flex items-center gap-2 text-sm text-zinc-500 hover:text-zinc-300 transition-colors mb-12 group"
+      >
+        <svg
+          class="w-4 h-4 transition-transform group-hover:-translate-x-1"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="2"
+          stroke="currentColor"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+        </svg>
+        Back to products
+      </a>
+
+      <header class="mb-16">
+        <div class="flex flex-wrap items-center gap-3 mb-4">
+          <span
+            class="px-2.5 py-1 text-xs font-mono tracking-wider uppercase bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-md"
+          >
+            Product
+          </span>
+          {period && <span class="text-sm font-mono text-zinc-500">{period}</span>}
+        </div>
+        <p class="section-label">{subtitle}</p>
+        <h1 class="text-4xl md:text-5xl font-bold text-zinc-50 mb-6">{title}</h1>
+        <div class="flex flex-wrap gap-2 mb-8">
+          {
+            tags.map((tag) => (
+              <span class="px-3 py-1 text-xs font-mono bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400">
+                {tag}
+              </span>
+            ))
+          }
+        </div>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener"
+          class="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
+        >
+          {urlLabel}
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+            />
+          </svg>
+        </a>
+      </header>
+
+      <div class="prose-custom">
+        <slot />
+      </div>
+    </article>
+  </main>
+  <Footer />
+</Layout>

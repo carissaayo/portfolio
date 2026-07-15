@@ -1,0 +1,78 @@
+---
+const products = [
+  {
+    name: 'PeopleHQ',
+    role: 'Solo Founder & Engineer',
+    url: 'https://app.peoplehq.app',
+    urlLabel: 'app.peoplehq.app',
+    period: '2025 – Present',
+    description:
+      'Payroll and HR for Nigerian startups and SMEs. Architected, built, and launched end-to-end — tenant product, employee portal, NestJS API, and an internal ops console.',
+    tags: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Next.js', 'Prisma'],
+    href: '/products/peoplehq',
+  },
+];
+---
+
+<section id="products" class="section-container border-t border-zinc-900">
+  <p class="section-label">Products</p>
+  <h2 class="section-title">What I've shipped</h2>
+  <p class="text-zinc-400 max-w-2xl mb-12">
+    Production products I've founded and engineered — not demos. Real domains,
+    paying workflows, and systems that have to stay up.
+  </p>
+
+  <div class="space-y-6">
+    {
+      products.map((product) => (
+        <a
+          href={product.href}
+          class="group block p-6 md:p-8 bg-zinc-900/50 border border-cyan-500/20 rounded-xl hover:border-cyan-500/40 hover:bg-zinc-900/80 transition-all duration-200"
+        >
+          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-3 mb-2">
+                <span class="px-2.5 py-0.5 text-[10px] font-mono tracking-wider uppercase bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-md">
+                  Live product
+                </span>
+                <span class="text-xs font-mono text-zinc-500">{product.period}</span>
+              </div>
+              <h3 class="text-xl font-semibold text-zinc-100 group-hover:text-cyan-400 transition-colors mb-1">
+                {product.name}
+              </h3>
+              <p class="text-sm font-mono text-zinc-500">{product.role}</p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span class="text-sm font-mono text-zinc-500 group-hover:text-cyan-400/80 transition-colors hidden sm:inline">
+                {product.urlLabel}
+              </span>
+              <svg
+                class="w-5 h-5 text-zinc-600 group-hover:text-cyan-400 transition-all group-hover:translate-x-1 mt-1"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                />
+              </svg>
+            </div>
+          </div>
+          <p class="text-zinc-400 text-sm leading-relaxed mb-5 max-w-3xl">
+            {product.description}
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {product.tags.map((tag) => (
+              <span class="px-2.5 py-1 text-xs font-mono bg-zinc-800/80 border border-zinc-700/50 rounded-md text-zinc-400">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </a>
+      ))
+    }
+  </div>
+</section>
