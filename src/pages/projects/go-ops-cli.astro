@@ -5,214 +5,49 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
 <ProjectLayout
   title="ops"
   subtitle="Local Process Supervisor for Dev & CI"
-  description="A lightweight CLI to start, stop, monitor, and tail logs for background services from a YAML config — single binary, no daemon, supervisord-style control without touching system configuration."
+  description="Single-binary YAML process supervisor — start/stop/status/logs/reload without a daemon."
   github="https://github.com/carissaayo/go-ops-cli"
-  tags={['Go', 'Cobra', 'YAML', 'CLI', 'os/exec']}
+  tags={['Go', 'Cobra', 'YAML', 'CLI']}
 >
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Overview</h2>
-    <p class="text-zinc-400 leading-relaxed mb-4">
-      <code class="font-mono text-cyan-400 text-sm">ops</code> is a local process supervisor for development and CI.
-      You declare services in <code class="font-mono text-cyan-400 text-sm">ops.yaml</code>, start them in the background,
-      inspect status, tail logs, and reconcile running processes when the config changes — all from one binary. There is
-      no long-running daemon: each invocation loads config, reads on-disk state under{' '}
-      <code class="font-mono text-cyan-400 text-sm">~/.ops</code> (or <code class="font-mono text-cyan-400 text-sm">OPS_HOME</code>),
-      then exits.
-    </p>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">The problem</h2>
     <p class="text-zinc-400 leading-relaxed">
-      The goal is supervisord-style ergonomics without installing a service manager, a Node runtime, or editing system
-      config — useful when you want repeatable local stacks and script-friendly status and reload output.
+      Local stacks usually mean six terminals and hope. <code class="font-mono text-cyan-400 text-sm">ops</code> gives
+      supervisord-style control from <code class="font-mono text-cyan-400 text-sm">ops.yaml</code> without installing a
+      service or Node runtime.
     </p>
   </section>
 
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Commands</h2>
-    <div class="space-y-4 text-zinc-400 text-sm leading-relaxed">
-      <div>
-        <h3 class="text-zinc-200 font-semibold mb-1">
-          <code class="font-mono text-cyan-400">ops start {'<name>'}</code>
-        </h3>
-        <p>
-          Validates config, merges env, redirects stdout/stderr to the configured log file, writes the child PID to{' '}
-          <code class="font-mono text-cyan-400 text-xs">~/.ops/pids/{'<name>'}.pid</code>, and records a SHA-256 spec
-          digest under <code class="font-mono text-cyan-400 text-xs">~/.ops/applied/</code> for reload detection.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-zinc-200 font-semibold mb-1">
-          <code class="font-mono text-cyan-400">ops stop {'<name>'}</code>
-        </h3>
-        <p>
-          Graceful shutdown with configurable timeout; optional <code class="font-mono text-cyan-400 text-xs">--force</code>{' '}
-          on Unix for SIGKILL after timeout. Cross-platform process liveness checks (Unix signal 0; Windows{' '}
-          <code class="font-mono text-xs">OpenProcess</code> / <code class="font-mono text-xs">GetExitCodeProcess</code>).
-        </p>
-      </div>
-      <div>
-        <h3 class="text-zinc-200 font-semibold mb-1">
-          <code class="font-mono text-cyan-400">ops status [name]</code>
-        </h3>
-        <p>
-          Table or <code class="font-mono text-cyan-400 text-xs">--json</code> for scripts. States:{' '}
-          <code class="font-mono text-xs">running</code>, <code class="font-mono text-xs">stopped</code>,{' '}
-          <code class="font-mono text-xs">unknown</code> (stale PID file cleaned automatically).
-        </p>
-      </div>
-      <div>
-        <h3 class="text-zinc-200 font-semibold mb-1">
-          <code class="font-mono text-cyan-400">ops logs {'<name>'}</code>
-        </h3>
-        <p>
-          Tail last N lines or <code class="font-mono text-cyan-400 text-xs">--follow</code> with clean SIGINT/SIGTERM
-          handling via <code class="font-mono text-cyan-400 text-xs">signal.NotifyContext</code>.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-zinc-200 font-semibold mb-1">
-          <code class="font-mono text-cyan-400">ops run [args...]</code>
-        </h3>
-        <p>
-          Foreground runs: either a named process from YAML or an arbitrary command; env merging and{' '}
-          <code class="font-mono text-cyan-400 text-xs">--env</code> overrides supported.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-zinc-200 font-semibold mb-1">
-          <code class="font-mono text-cyan-400">ops reload</code>
-        </h3>
-        <p>
-          Re-read YAML, compare digests and PID state, then stop/restart or update digests.{' '}
-          <code class="font-mono text-cyan-400 text-xs">--dry-run</code> and <code class="font-mono text-cyan-400 text-xs">--json</code>{' '}
-          for automation. Removed YAML entries stop tracked processes; new names are not auto-started.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Reload actions</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-zinc-800">
-            <th class="text-left py-3 pr-4 text-zinc-400 font-mono font-normal">action</th>
-            <th class="text-left py-3 text-zinc-400 font-mono font-normal">Meaning</th>
-          </tr>
-        </thead>
-        <tbody class="text-zinc-400">
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 font-mono text-zinc-300 text-xs">noop</td>
-            <td class="py-3">Nothing to do (spec unchanged, or not running and nothing forced)</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 font-mono text-zinc-300 text-xs">recorded</td>
-            <td class="py-3">Running process had no digest yet — digest saved without restart</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 font-mono text-zinc-300 text-xs">restarted</td>
-            <td class="py-3">Spec changed while running — stop then start</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 font-mono text-zinc-300 text-xs">stopped_removed</td>
-            <td class="py-3">Name removed from YAML but PID still tracked — stopped</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 font-mono text-zinc-300 text-xs">updated_stopped</td>
-            <td class="py-3">Spec changed but process not running — digest updated</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Exit codes</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-zinc-800">
-            <th class="text-left py-3 pr-4 text-zinc-400 font-mono font-normal">Code</th>
-            <th class="text-left py-3 text-zinc-400 font-mono font-normal">Meaning</th>
-          </tr>
-        </thead>
-        <tbody class="text-zinc-400">
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 font-mono text-zinc-300">0</td>
-            <td class="py-3">Success</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 font-mono text-zinc-300">1</td>
-            <td class="py-3">User error — bad flags, missing args, unknown process name</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 font-mono text-zinc-300">2</td>
-            <td class="py-3">Process error — start/stop/reload failure, child failure in ops run, etc.</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 font-mono text-zinc-300">3</td>
-            <td class="py-3">Config error — YAML parse, validation, invalid values</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Script integration</h2>
-    <p class="text-zinc-400 leading-relaxed mb-4">
-      <code class="font-mono text-cyan-400 text-sm">ops status</code> and{' '}
-      <code class="font-mono text-cyan-400 text-sm">ops reload</code> support{' '}
-      <code class="font-mono text-cyan-400 text-sm">--json</code> as a stable contract for CI and shell scripts (JSON
-      shape changes require a version bump per project policy).
-    </p>
-  </section>
-
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Tech stack</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-zinc-800">
-            <th class="text-left py-3 pr-4 text-zinc-400 font-mono font-normal">Area</th>
-            <th class="text-left py-3 text-zinc-400 font-mono font-normal">Choice</th>
-          </tr>
-        </thead>
-        <tbody class="text-zinc-400">
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 text-zinc-300">CLI</td>
-            <td class="py-3">Cobra — routing, flags, help</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 text-zinc-300">Config</td>
-            <td class="py-3">gopkg.in/yaml.v3 — load and validate ops.yaml</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 text-zinc-300">Processes</td>
-            <td class="py-3">os/exec, os/signal, syscall — start/stop, signals</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-4 text-zinc-300">Testing</td>
-            <td class="py-3">testing + temp dirs + OPS_HOME; optional bash integration tests</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-4 text-zinc-300">IDE</td>
-            <td class="py-3">JSON Schema under schemas/ for ops.yaml validation</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">What it does</h2>
+    <ul class="space-y-3 text-zinc-400 text-sm leading-relaxed">
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Stateless CLI: PIDs under <code class="font-mono text-cyan-400 text-xs">~/.ops/pids</code>, SHA-256 spec
+          digests under <code class="font-mono text-cyan-400 text-xs">applied/</code> for reload.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          ><code class="font-mono text-cyan-400 text-xs">ops reload</code> restarts only when command/args/env
+          changed; removed YAML names get stopped; <code class="font-mono text-cyan-400 text-xs">--dry-run --json</code> for
+          CI.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Stable exit codes 0–3; cross-platform liveness (Unix signal 0 / Windows process APIs);
+          log follow cancels cleanly on SIGINT.</span
+        >
+      </li>
+    </ul>
   </section>
 
   <section>
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Project structure</h2>
-    <div class="architecture-block">
-      <pre><code>internal/cmd/ops/main.go
-internal/cmd/root.go, run.go, reload.go
-internal/config/
-internal/process/   # manager, pid, applied digest, logs
-internal/output/    # tables + JSON
-schemas/
-.github/workflows/ci.yml</code></pre>
-    </div>
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Stack</h2>
+    <p class="text-zinc-400 text-sm">Go · Cobra · yaml.v3 · os/exec · GitHub Actions CI</p>
   </section>
 </ProjectLayout>

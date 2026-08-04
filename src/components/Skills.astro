@@ -6,32 +6,15 @@ const skillGroups = [
   },
   {
     category: 'Backend',
-    skills: ['NestJS', 'Chi (Go)', 'Node.js', 'REST APIs', 'Swagger'],
+    skills: ['NestJS', 'Express', 'Node.js', 'Chi'],
   },
   {
-    category: 'Databases & Storage',
-    skills: ['PostgreSQL', 'MongoDB', 'Redis', 'MinIO', 'TypeORM'],
+    category: 'Data & jobs',
+    skills: ['PostgreSQL', 'MongoDB', 'Redis', 'BullMQ', 'Prisma'],
   },
   {
-    category: 'Infrastructure',
-    skills: ['Docker', 'BullMQ', 'Prometheus', 'Zap Logging'],
-  },
-  {
-    category: 'Patterns & Architecture',
-    skills: [
-      'Multi-tenancy',
-      'Event-driven',
-      'Worker Pools',
-      'RBAC',
-      'Dead Letter Queues',
-      'Circuit Breakers',
-      'Batch Processing',
-      'Graceful Shutdown',
-    ],
-  },
-  {
-    category: 'Frontend',
-    skills: ['React', 'Next.js', 'Tailwind CSS', 'HTML/CSS'],
+    category: 'Product surface',
+    skills: ['React', 'Next.js', 'Docker', 'GitHub Actions'],
   },
 ];
 ---
@@ -40,7 +23,7 @@ const skillGroups = [
   <p class="section-label">Skills</p>
   <h2 class="section-title">What I work with</h2>
 
-  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
     {
       skillGroups.map((group) => (
         <div class="space-y-4">

@@ -4,7 +4,7 @@ const projects = [
     title: 'StreamForge',
     subtitle: 'Distributed Event Processing Pipeline',
     description:
-      'Receives events via HTTP, queues them in buffered channels, and processes them concurrently with a pool of worker goroutines. Batch-writes to MongoDB with dead letter queue for fault tolerance. Includes Prometheus metrics and graceful shutdown.',
+      'HTTP ingest → buffered channel → 8 Go workers → MongoDB batch flush (100 events / 1s) with DLQ and Prometheus — backpressure returns 503 instead of unbounded memory.',
     tags: ['Go', 'MongoDB', 'Prometheus', 'Chi'],
     href: '/projects/streamforge',
   },
@@ -12,7 +12,7 @@ const projects = [
     title: 'Durable KV Store',
     subtitle: 'WAL, Snapshots & Crash Recovery',
     description:
-      'Stdlib-only Go key-value engine: append-only WAL with CRC32 validation, atomic snapshots with WAL compaction, configurable fsync policies, and HTTP/TCP transport. Demonstrates storage-layer correctness and zero data loss on clean shutdown.',
+      'Stdlib Go KV: WAL append-before-apply with CRC32, atomic snapshot rename, SyncAlways/Periodic/None — kill the process mid-write and replay still restores state.',
     tags: ['Go', 'WAL', 'stdlib', 'HTTP'],
     href: '/projects/go-kv-store',
   },
@@ -20,7 +20,7 @@ const projects = [
     title: 'ops',
     subtitle: 'Local Process Supervisor (CLI)',
     description:
-      'Single-binary YAML-driven supervisor for dev and CI: start/stop background services, status with JSON output, log tail and follow, and config reconciliation via digest-based reload — no daemon, no system install.',
+      'YAML process supervisor in one binary — PID files + SHA-256 spec digests drive reload (restart only when command/env changed); no daemon, exit codes for CI.',
     tags: ['Go', 'Cobra', 'YAML', 'CLI'],
     href: '/projects/go-ops-cli',
   },
@@ -28,7 +28,7 @@ const projects = [
     title: 'Job Processing System',
     subtitle: 'Background Job Orchestration',
     description:
-      'A distributed job processor with priority queues, DAG-based workflow orchestration, and multiple retry strategies including exponential backoff and circuit breakers. API and workers run as separate processes for horizontal scaling.',
+      'NestJS + BullMQ: priority queues, DAG workflows, exponential backoff / circuit-breaker retries, and stall recovery so crashed workers don’t lose jobs.',
     tags: ['NestJS', 'BullMQ', 'Redis', 'PostgreSQL', 'Docker'],
     href: '/projects/job-processing',
   },
@@ -36,7 +36,7 @@ const projects = [
     title: 'Multi-Tenant Workspace',
     subtitle: 'SaaS Platform Architecture',
     description:
-      'Slack-inspired multi-tenant backend with schema-per-tenant PostgreSQL isolation, workspace-scoped RBAC, JWT authentication, feature flags, and usage tracking. Designed for production-grade tenant isolation at scale.',
+      'Schema-per-tenant Postgres isolation with workspace-scoped RBAC and JWT — one codebase, tenant data that can’t leak across orgs.',
     tags: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'MinIO'],
     href: '/projects/multi-tenant-platform',
   },
@@ -47,8 +47,7 @@ const projects = [
   <p class="section-label">Projects</p>
   <h2 class="section-title">What I've built</h2>
   <p class="text-zinc-400 max-w-2xl mb-12">
-    Open-source and engineering projects that demonstrate distributed systems,
-    storage internals, CLI tooling, and backend architecture depth.
+    Systems work you can clone — storage, events, jobs, tenancy, CLI ops.
   </p>
 
   <div class="space-y-6">

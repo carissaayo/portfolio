@@ -5,157 +5,62 @@ import ProductLayout from '../../layouts/ProductLayout.astro';
 <ProductLayout
   title="PeopleHQ"
   subtitle="Solo Founder & Engineer"
-  description="Payroll and HR platform for Nigerian startups and SMEs — multi-tenant SaaS with statutory payroll, leave, billing, and an internal ops console."
+  description="Live HR/payroll SaaS for Nigerian SMEs — multi-tenant NestJS + Next.js, statutory PAYE, billing, ops console."
   url="https://peoplehq.app"
   urlLabel="peoplehq.app"
   period="2025 – Present"
-  tags={['NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Next.js', 'React']}
+  tags={['NestJS', 'TypeScript', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Next.js']}
 >
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-4">The product</h2>
-    <p class="text-zinc-400 leading-relaxed mb-4">
-      PeopleHQ is payroll and HR for Nigerian teams — startups and SMEs that need statutory-accurate
-      pay runs, people ops, and leave without living in spreadsheets. I founded it and shipped it
-      alone: API, tenant web app, employee self-service, subscription billing, and a separate
-      internal console for platform operations.
-    </p>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">The problem</h2>
     <p class="text-zinc-400 leading-relaxed">
-      This is a production SaaS, not a tutorial clone. The interesting engineering lives in
-      multi-tenant isolation, Nigerian compliance calculations, approval workflows that finance can
-      trust, and an ops surface that never shares auth with customer tenants.
+      Nigerian startups still run payroll in spreadsheets — wrong PAYE, missing
+      pension/NHF lines, no approval trail. PeopleHQ is the product I founded and
+      shipped alone so finance gets draft → approve runs, PDF payslips, and filing
+      CSVs without a consulting firm.
     </p>
   </section>
 
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Product surfaces</h2>
-    <div class="architecture-block mb-6">
-      <pre><code>Tenant web (Next.js)     ──►  Nest API /api/v1        ──►  PostgreSQL (Prisma)
-Employee portal          ──►         │
-Internal Console         ──►  /api/v1/console          ──┘
-                                         │
-                              Redis · BullMQ · Mail · Object storage</code></pre>
-    </div>
-    <div class="grid sm:grid-cols-3 gap-4">
-      <div class="p-5 bg-zinc-900/50 border border-zinc-800/80 rounded-xl">
-        <h3 class="text-zinc-200 font-semibold mb-2">Tenant product</h3>
-        <p class="text-zinc-400 text-sm leading-relaxed">
-          Org admins and finance run payroll, manage employees and leave, export filings, manage
-          billing.
-        </p>
-      </div>
-      <div class="p-5 bg-zinc-900/50 border border-zinc-800/80 rounded-xl">
-        <h3 class="text-zinc-200 font-semibold mb-2">Employee portal</h3>
-        <p class="text-zinc-400 text-sm leading-relaxed">
-          Self-service payslip history, leave requests and balances — without emailing HR.
-        </p>
-      </div>
-      <div class="p-5 bg-zinc-900/50 border border-zinc-800/80 rounded-xl">
-        <h3 class="text-zinc-200 font-semibold mb-2">Ops console</h3>
-        <p class="text-zinc-400 text-sm leading-relaxed">
-          Cross-tenant org management, enterprise invites, billing ops — mandatory TOTP, separate
-          auth world.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">What I built</h2>
-    <div class="space-y-8">
-      <div>
-        <h3 class="text-lg font-semibold text-zinc-200 mb-2">Multi-tenant SaaS core</h3>
-        <p class="text-zinc-400 leading-relaxed">
-          Org-scoped data access on every tenant query, JWT auth with org context, and
-          role/permission controls across Admin, Finance, and Employee — plus granular per-domain
-          permission levels. Enterprise accounts support child organizations, org switching, and
-          pooled seats under one parent subscription.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-lg font-semibold text-zinc-200 mb-2">Nigerian-compliant payroll engine</h3>
-        <p class="text-zinc-400 leading-relaxed">
-          Versioned statutory rates for PAYE (graduated brackets + CRA), pension, NHF, NSITF, and
-          optional NHIS. Payroll runs move through draft → submit → approve / reject, with PDF
-          payslips on approval and PAYE CSV export for filing workflows.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-lg font-semibold text-zinc-200 mb-2">People & leave</h3>
-        <p class="text-zinc-400 leading-relaxed">
-          Employee directory with departments and roles, seat limits tied to plan, portal invites,
-          configurable leave types, request/approve flows with email notifications, and balances in
-          both admin and employee views.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-lg font-semibold text-zinc-200 mb-2">Billing (NGN)</h3>
-        <p class="text-zinc-400 leading-relaxed">
-          Self-serve Starter / Growth / Scale plans with seat pools, trials, invoices, and manual
-          bank-transfer confirmation. Enterprise is sales-led: custom pooled seats, multi-org under
-          one parent, child orgs see billing as read-only.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-lg font-semibold text-zinc-200 mb-2">Background jobs & reporting</h3>
-        <p class="text-zinc-400 leading-relaxed">
-          BullMQ workers for heavy CSV exports (employees, PAYE) with email when ready; sync
-          analytics for headcount, payroll, leave, and audit — CSV/PDF where finance expects files.
-        </p>
-      </div>
-      <div>
-        <h3 class="text-lg font-semibold text-zinc-200 mb-2">Platform control plane</h3>
-        <p class="text-zinc-400 leading-relaxed">
-          Separate console JWT surface for platform users, mandatory TOTP, and cross-tenant
-          operations that never mix with tenant session cookies. Fail-closed rate limiting, refresh
-          token rotation, Helmet, structured logging — the boring production stuff that keeps a
-          fintech-adjacent product safe.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="mb-16">
-    <h2 class="text-2xl font-bold text-zinc-100 mb-6">Stack</h2>
-    <div class="overflow-x-auto">
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-zinc-800">
-            <th class="text-left py-3 pr-6 text-zinc-400 font-mono font-normal">Layer</th>
-            <th class="text-left py-3 text-zinc-400 font-mono font-normal">Choices</th>
-          </tr>
-        </thead>
-        <tbody class="text-zinc-400">
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-6 text-zinc-300">API</td>
-            <td class="py-3">NestJS, TypeScript, Prisma, PostgreSQL</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-6 text-zinc-300">Jobs & cache</td>
-            <td class="py-3">Redis, BullMQ</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-6 text-zinc-300">Web & console</td>
-            <td class="py-3">Next.js, React, Tailwind, TanStack Query</td>
-          </tr>
-          <tr class="border-b border-zinc-800/50">
-            <td class="py-3 pr-6 text-zinc-300">Auth</td>
-            <td class="py-3">JWT (RS256), refresh rotation, TOTP for console</td>
-          </tr>
-          <tr>
-            <td class="py-3 pr-6 text-zinc-300">Deploy</td>
-            <td class="py-3">Railway (API), Vercel (web + console), Docker</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">What shipped</h2>
+    <ul class="space-y-3 text-zinc-400 text-sm leading-relaxed">
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Three surfaces: tenant Next.js app, employee portal, internal console
+          (mandatory TOTP) — separate auth from customer tenants.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Org-scoped Postgres via Prisma + JWT org context; Admin / Finance /
+          Employee plus per-domain permission levels; Enterprise pooled seats and
+          org switching.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Statutory engine: PAYE brackets + CRA, pension, NHF, NSITF, optional
+          NHIS — PDF payslips on approve, PAYE CSV for filing.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >NGN self-serve plans (Starter/Growth/Scale seat pools) plus Enterprise
+          parent billing; BullMQ exports email when CSV jobs finish.</span
+        >
+      </li>
+    </ul>
   </section>
 
   <section>
-    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Role</h2>
-    <p class="text-zinc-400 leading-relaxed">
-      Solo founder and sole engineer — product design, backend architecture, frontend, billing
-      flows, and operations tooling. Everything from the first schema migration to production
-      deploy.
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Stack</h2>
+    <p class="text-zinc-400 text-sm leading-relaxed">
+      NestJS · TypeScript · Prisma · PostgreSQL · Redis · BullMQ · Next.js ·
+      Railway (API) · Vercel (web + console)
     </p>
   </section>
 </ProductLayout>

@@ -6,15 +6,10 @@ const experiences = [
     location: 'Ilorin, Nigeria',
     period: 'May 2024 – April 2026',
     highlights: [
-      'Served as a senior backend engineer on a device-collateralized lending platform supporting real-time credit issuance, repayment enforcement, and multi-stage financial workflows — helping deliver systems that processed 10,000+ loans and ₦1B+ in transactions within the first 18 months, sustaining 99.9% uptime, ~50 RPS at peak, 100–200ms average API response times, and ~100–500 BullMQ jobs processed daily. Scaled the platform vertically with MongoDB sharding to handle growing data volume.',
-      'Owned backend architecture end-to-end — defining system design, data models, and service boundaries before development began, with CTO review for business alignment before team execution.',
-      'Drove cross-functional technical planning across backend, frontend, mobile, and design — translating product requirements into end-to-end technical flows, coordinating team inputs, and producing the system blueprint that each discipline built against.',
-      'Designed and built an automated KYC pipeline combining AWS Rekognition for image-based identity verification with a third-party document validation service, architected as an async pipeline to avoid blocking credit issuance under load — reducing onboarding from days to under an hour and eliminating manual review entirely.',
-      'Solely designed and engineered a fully automated device valuation system: scraping major Nigerian retailers to derive fair market price via mode, using image analysis to detect visible damage, and applying a deterministic rule-based deduction model — chosen over ML to guarantee consistent, auditable outputs required for loan decisions.',
-      'Designed distributed transaction workflows using BullMQ and Redis, implementing retry logic, idempotency keys, and dead letter queues across payment flows to ensure fault-tolerant processing and keep loan lifecycle events consistent across services without blocking credit issuance.',
-      'Designed and implemented repayment enforcement end-to-end using scheduled job orchestration and remote device control APIs, with failure recovery logic ensuring device lock/unlock state stayed in sync with live loan status even across partial failures.',
-      'Integrated structured logging and monitoring across services, improving observability and reducing time to detect and resolve production incidents.',
-      'Optimized MongoDB for production workloads: applied targeted indexing and query optimization across admin dashboard endpoints to reduce response times, enforced transaction boundaries and snapshot isolation on all payment and withdrawal flows to prevent partial writes, and implemented sharding to distribute data volume across the growing dataset.',
+      'Helped ship a device-collateralized lending platform to 10,000+ loans and ₦1B+ processed in 18 months — 99.9% uptime, ~50 RPS peak, 100–200ms average API latency, ~100–500 BullMQ jobs/day; MongoDB sharding for data growth.',
+      'Cut KYC from days of manual review to under an hour with an async pipeline: AWS Rekognition + third-party document checks, so credit issuance never blocked on image work.',
+      'Built automated device valuation alone — retailer price scrape (mode), image damage detection, rule-based deductions — auditable outputs for loan decisions instead of opaque ML.',
+      'Kept payment and device lock/unlock consistent under failure with BullMQ/Redis: retries, idempotency keys, DLQs, and scheduled enforcement synced to live loan state.',
     ],
     stack:
       'Node.js, Express.js, NestJS, TypeScript, MongoDB, Redis, AWS Rekognition, AWS S3, Jest, GitHub Actions, Heroku',
@@ -25,12 +20,9 @@ const experiences = [
     location: 'Ilorin, Nigeria',
     period: 'June 2021 – May 2024',
     highlights: [
-      'Architected and built a BNPL payment system from scratch, implementing installment scheduling, payment state management, and order validation logic across the full transaction lifecycle.',
-      'Implemented a role-based access control system spanning six distinct roles — Superadmin, Admin, Procurement, Sales, Merchant, and Buyer — translating a complex permission spec into a structured, maintainable access layer.',
-      'Built a commission distribution engine with configurable rule sets, automating earnings allocation based on store-level performance and eliminating manual payout calculations.',
-      'Led the technical execution of a core payment migration from virtual account funding to an in-app wallet system, reworking transaction flows to improve scalability and reduce friction.',
-      'Contributed to architecture discussions and system design reviews, helping evaluate tradeoffs across data modeling, API structure, and service boundaries.',
-      'Mentored interns on backend development practices and debugging workflows, supporting their onboarding into production codebases.',
+      'Shipped BNPL from scratch: installment schedules, payment state machine, and order validation across the full transaction lifecycle.',
+      'Encoded a 6-role RBAC model (Superadmin → Buyer) into a maintainable access layer instead of ad-hoc route checks.',
+      'Led migration from virtual-account funding to an in-app wallet — same money movement, fewer failure modes for users and ops.',
     ],
     stack: 'Node.js, Express.js, NestJS, MongoDB, AWS S3, Firebase, Socket.io, Flutterwave',
   },
@@ -40,11 +32,8 @@ const experiences = [
     location: 'Remote',
     period: 'January 2019 – February 2021',
     highlights: [
-      'Built responsive websites for clients using React, Next.js, HTML, CSS, JavaScript, and Tailwind CSS.',
-      'Converted Figma and design mockups into production-ready websites.',
-      'Customized and maintained existing websites built with Webflow and Shopify.',
-      'Integrated Mailchimp and Kajabi for lead capture, email automation, and course workflows.',
-      'Managed multiple client projects with reliable delivery timelines.',
+      'Delivered production sites from Figma for paying clients on React/Next and Tailwind — deadlines held across concurrent retainers.',
+      'Wired Mailchimp/Kajabi and maintained Webflow/Shopify stores so clients could run lead capture and course flows without a full rebuild.',
     ],
     stack: 'React.js, Next.js, HTML, CSS, JavaScript, Tailwind CSS, Webflow, Shopify',
   },
@@ -55,8 +44,8 @@ const experiences = [
   <p class="section-label">Experience</p>
   <h2 class="section-title">Where I've worked</h2>
   <p class="text-zinc-400 max-w-2xl mb-14">
-    Production engineering roles across fintech and client delivery — owning
-    architecture, shipping critical workflows, and mentoring teammates.
+    Production engineering — architecture ownership, workflows that move money
+    or people data, and systems measured by uptime and latency.
   </p>
 
   <div class="relative space-y-12">
