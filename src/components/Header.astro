@@ -6,7 +6,11 @@ const navLinks = [
   { label: 'Products', href: '/#products' },
   { label: 'Projects', href: '/#projects' },
   { label: 'Contact', href: '/#contact' },
-  { label: 'Resume', href: '/Yussuf_Ajao_SE_Resume_NG.pdf' },
+  {
+    label: 'Resume',
+    href: '/Yussuf_Ajao_SE_Resume_NG.pdf',
+    external: true,
+  },
 ];
 ---
 
@@ -25,6 +29,9 @@ const navLinks = [
           <a
             href={link.href}
             class="text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
+            {...(link.external
+              ? { target: '_blank', rel: 'noopener' }
+              : {})}
           >
             {link.label}
           </a>
@@ -76,6 +83,9 @@ const navLinks = [
           <a
             href={link.href}
             class="text-base text-zinc-400 hover:text-zinc-100 transition-colors"
+            {...(link.external
+              ? { target: '_blank', rel: 'noopener' }
+              : {})}
           >
             {link.label}
           </a>
