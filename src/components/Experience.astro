@@ -1,7 +1,34 @@
 ---
 const experiences = [
   {
-    role: 'Backend Developer',
+    role: 'Senior Software Engineer (Contract)',
+    company: 'Treasury Investment Portal',
+    location: 'Remote · Major African Bank',
+    period: 'August 2026 – Present',
+    highlights: [
+      'Building the staff and customer web portal and NestJS API for treasury and fixed-income investments across branch and head-office workflows.',
+      'Implemented maker-checker approvals with API-level self-approval blocking, role- and scope-based access control, and Okta SAML 2.0 staff sign-in.',
+      'Designed an append-only audit trail, idempotent operations, database-leased scheduled jobs, and Redis-backed rate limits shared across instances.',
+      'Built queued BullMQ background workers for PDF, CSV, and Excel exports, designed encrypted/signed core-banking integration, and took the build through pre-QA security review.',
+    ],
+    stack:
+      'TypeScript, NestJS, Next.js, SQL Server, Redis, BullMQ, Okta SAML 2.0',
+  },
+  {
+    role: 'Founder & Software Engineer (Self-Built Product)',
+    company: 'PeopleHQ',
+    location: 'Lagos, Nigeria · peoplehq.app',
+    period: 'May 2026 – Present',
+    highlights: [
+      'Designed and shipped end to end across a NestJS API, Next.js tenant web app, employee portal, and TOTP-protected internal operations console.',
+      'Built org-scoped PostgreSQL/Prisma tenancy with granular role permissions, multi-organization support, and seat-pooled billing.',
+      'Engineered automated payroll runs, statutory deductions, PDF payslips, leave and loan workflows, and queued CSV exports via BullMQ/Redis.',
+    ],
+    stack:
+      'TypeScript, NestJS, Next.js, React, PostgreSQL, Prisma, Redis, BullMQ',
+  },
+  {
+    role: 'Senior Backend Engineer',
     company: 'Credlock Africa',
     location: 'Ilorin, Nigeria',
     period: 'May 2024 – April 2026',
@@ -44,8 +71,8 @@ const experiences = [
   <p class="section-label">Experience</p>
   <h2 class="section-title">Where I've worked</h2>
   <p class="text-zinc-400 max-w-2xl mb-14">
-    Production engineering — architecture ownership, workflows that move money
-    or people data, and systems measured by uptime and latency.
+    Production engineering — architecture ownership, end-to-end product
+    delivery, and systems measured by uptime and latency.
   </p>
 
   <div class="relative space-y-12">
