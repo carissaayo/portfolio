@@ -7,10 +7,11 @@ interface Props {
   title: string;
   subtitle: string;
   description?: string;
-  url: string;
+  url?: string;
   urlLabel?: string;
   tags: string[];
   period?: string;
+  badge?: string;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   urlLabel = 'Visit product',
   tags,
   period,
+  badge = 'Product',
 } = Astro.props;
 ---
 
@@ -49,7 +51,7 @@ const {
           <span
             class="px-2.5 py-1 text-xs font-mono tracking-wider uppercase bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-md"
           >
-            Product
+            {badge}
           </span>
           {period && <span class="text-sm font-mono text-zinc-500">{period}</span>}
         </div>
@@ -64,21 +66,25 @@ const {
             ))
           }
         </div>
-        <a
-          href={url}
-          target="_blank"
-          rel="noopener"
-          class="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
-        >
-          {urlLabel}
-          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
-            />
-          </svg>
-        </a>
+        {
+          url && (
+            <a
+              href={url}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-2 text-sm text-cyan-400 hover:text-cyan-300 transition-colors"
+            >
+              {urlLabel}
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"
+                />
+              </svg>
+            </a>
+          )
+        }
       </header>
 
       <div class="prose-custom">

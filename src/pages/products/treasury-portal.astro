@@ -1,0 +1,74 @@
+---
+import ProductLayout from '../../layouts/ProductLayout.astro';
+---
+
+<ProductLayout
+  title="Treasury Investment Portal"
+  subtitle="Staff & Customer Portal"
+  description="Treasury bill and OMO investment portal for a major African bank — maker-checker approvals, SAML SSO, and an append-only audit trail."
+  badge="Client system"
+  tags={['TypeScript', 'NestJS', 'Next.js', 'SQL Server', 'Redis', 'BullMQ']}
+>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">The problem</h2>
+    <p class="text-zinc-400 leading-relaxed">
+      Treasury bill and OMO investments move real money across branches and head
+      office. Staff and customers need one portal where bids, listings, and
+      maturities stay consistent, approvals cannot be self-approved, and every
+      state change is attributable.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">What shipped</h2>
+    <ul class="space-y-3 text-zinc-400 text-sm leading-relaxed">
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Staff and customer flows for treasury bills and OMO: listings, bids,
+          thresholds, and maturity handling, with branch or head-office scope on
+          every action.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Maker-checker approvals. The API blocks self-approval on every approval
+          endpoint, and role-based access keeps makers, checkers, and admins on
+          separate paths.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Staff sign in through Okta over SAML 2.0. Every state change writes to
+          an append-only audit log.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Money operations are idempotent. Scheduled jobs take a database lease
+          so two servers never run the same job, and rate limits are shared across
+          instances through Redis.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Reports and list exports run on queued BullMQ workers and produce PDF,
+          CSV, and Excel. The design covers core-banking integration over
+          encrypted, signed messages. The build went through a security review
+          before QA.</span
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Stack</h2>
+    <p class="text-zinc-400 text-sm leading-relaxed">
+      TypeScript · NestJS · Next.js · SQL Server · Redis · BullMQ · Okta SAML 2.0
+    </p>
+  </section>
+</ProductLayout>

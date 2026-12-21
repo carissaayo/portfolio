@@ -2,14 +2,27 @@
 const products = [
   {
     name: 'PeopleHQ',
-    role: 'Solo Founder & Engineer',
+    role: 'Founder & Engineer',
     url: 'https://peoplehq.app',
     urlLabel: 'peoplehq.app',
     period: '2025 – Present',
+    badge: 'Live product',
     description:
-      'Live HR/payroll SaaS for Nigerian SMEs — solo-shipped NestJS API, Next.js tenant app, employee portal, and TOTP ops console so teams leave spreadsheet payroll behind.',
+      'Multi-tenant payroll and HR SaaS for Nigerian startups and SMEs — statutory deductions, payslips, leave, payroll-linked loans, billing, and an internal operations console.',
     tags: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Next.js', 'Prisma'],
     href: '/products/peoplehq',
+  },
+  {
+    name: 'Treasury Investment Portal',
+    role: 'Backend & Full-Stack Engineer',
+    url: null,
+    urlLabel: null,
+    period: '',
+    badge: 'Client system',
+    description:
+      'Staff and customer portal for treasury bill and OMO investments at a major African bank — maker-checker approvals, role-based access, and an append-only audit trail.',
+    tags: ['NestJS', 'Next.js', 'SQL Server', 'Redis', 'BullMQ', 'SAML'],
+    href: '/products/treasury-portal',
   },
 ];
 ---
@@ -18,7 +31,7 @@ const products = [
   <p class="section-label">Products</p>
   <h2 class="section-title">What I've shipped</h2>
   <p class="text-zinc-400 max-w-2xl mb-12">
-    Products in production with real domains — not demos.
+    Production systems with real users — payroll SaaS and a bank treasury portal.
   </p>
 
   <div class="space-y-6">
@@ -32,9 +45,11 @@ const products = [
             <div>
               <div class="flex flex-wrap items-center gap-3 mb-2">
                 <span class="px-2.5 py-0.5 text-[10px] font-mono tracking-wider uppercase bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-md">
-                  Live product
+                  {product.badge}
                 </span>
-                <span class="text-xs font-mono text-zinc-500">{product.period}</span>
+                {product.period && (
+                  <span class="text-xs font-mono text-zinc-500">{product.period}</span>
+                )}
               </div>
               <h3 class="text-xl font-semibold text-zinc-100 group-hover:text-cyan-400 transition-colors mb-1">
                 {product.name}
@@ -42,9 +57,11 @@ const products = [
               <p class="text-sm font-mono text-zinc-500">{product.role}</p>
             </div>
             <div class="flex items-center gap-3 shrink-0">
-              <span class="text-sm font-mono text-zinc-500 group-hover:text-cyan-400/80 transition-colors hidden sm:inline">
-                {product.urlLabel}
-              </span>
+              {product.urlLabel && (
+                <span class="text-sm font-mono text-zinc-500 group-hover:text-cyan-400/80 transition-colors hidden sm:inline">
+                  {product.urlLabel}
+                </span>
+              )}
               <svg
                 class="w-5 h-5 text-zinc-600 group-hover:text-cyan-400 transition-all group-hover:translate-x-1 mt-1"
                 fill="none"

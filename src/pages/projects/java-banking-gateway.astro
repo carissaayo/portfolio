@@ -1,0 +1,70 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+---
+
+<ProjectLayout
+  title="Java Banking API Gateway"
+  subtitle="Reactive Edge for Banking Services"
+  description="Reactive API gateway for banking-style services, in front of the double-entry ledger."
+  github="https://github.com/carissaayo/java-banking-gateway"
+  tags={['Java 21', 'Spring Cloud Gateway', 'WebFlux', 'Redis', 'OAuth2']}
+>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">The problem</h2>
+    <p class="text-zinc-400 leading-relaxed">
+      A ledger that is correct inside the service still needs an edge that rejects
+      the wrong caller, shares rate limits across instances, and refuses to retry
+      a payment just because the upstream timed out.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">What it does</h2>
+    <ul class="space-y-3 text-zinc-400 text-sm leading-relaxed">
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Validates OAuth2 JWTs for issuer, audience, and scopes. Routes deny by
+          default unless they have an explicit security policy.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Redis-backed rate limits hold across gateway instances. Sensitive routes
+          fail closed when Redis is unavailable.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Timeouts and per-route Resilience4j circuit breakers bound upstream
+          failure. Automatic retries are limited to safe reads; financial writes
+          are never retried blindly.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Correlation IDs and W3C trace context propagate downstream. Access logs
+          exclude authorization headers, cookies, and request bodies. Prometheus
+          exposes traffic, latency, and policy decisions.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Tests use WireMock and Testcontainers. CI builds the image and scans it
+          with Trivy.</span
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Stack</h2>
+    <p class="text-zinc-400 text-sm">
+      Java 21 · Spring Cloud Gateway · WebFlux · Redis · Resilience4j · Micrometer · WireMock · Testcontainers · Trivy
+    </p>
+  </section>
+</ProjectLayout>

@@ -1,0 +1,60 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+---
+
+<ProjectLayout
+  title="Distributed KV Store"
+  subtitle="Three-Node Raft Replication"
+  description="Three-node replicated key-value service built with Go, etcd/Raft, and gRPC."
+  github="https://github.com/carissaayo/go-kv-dist"
+  tags={['Go', 'etcd/Raft', 'gRPC', 'Prometheus']}
+>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">The problem</h2>
+    <p class="text-zinc-400 leading-relaxed">
+      A single durable process still dies with the machine. This service keeps a
+      key-value log available across three nodes, with one leader accepting writes
+      and a majority required before a write is committed.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">What it does</h2>
+    <ul class="space-y-3 text-zinc-400 text-sm leading-relaxed">
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Leader-only writes over gRPC. A write is committed only after majority
+          replication through etcd/Raft.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Consensus logs are durable. Snapshots and log compaction keep replay
+          bounded, and followers catch up after they fall behind or restart.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >The embedded state machine is
+          <code class="font-mono text-cyan-400 text-xs">go-durable-kv</code>, so
+          applied entries still go through a write-ahead log on each node.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Prometheus metrics and failure-recovery tests cover leader loss and
+          follower restart.</span
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Stack</h2>
+    <p class="text-zinc-400 text-sm">Go · etcd/Raft · gRPC · Prometheus · go-durable-kv</p>
+  </section>
+</ProjectLayout>

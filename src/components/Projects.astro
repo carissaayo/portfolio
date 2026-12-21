@@ -1,12 +1,28 @@
 ---
 const projects = [
   {
-    title: 'StreamForge',
-    subtitle: 'Distributed Event Processing Pipeline',
+    title: 'Java Double-Entry Ledger',
+    subtitle: 'Immutable Balanced Journal',
     description:
-      'HTTP ingest → buffered channel → 8 Go workers → MongoDB batch flush (100 events / 1s) with DLQ and Prometheus — backpressure returns 503 instead of unbounded memory.',
-    tags: ['Go', 'MongoDB', 'Prometheus', 'Chi'],
-    href: '/projects/streamforge',
+      'Spring Boot ledger that posts transfers, deposits, and reversals as immutable journals — both postings, the balance cache, the idempotency record, and an outbox event commit in one transaction.',
+    tags: ['Java', 'Spring Boot', 'PostgreSQL', 'Flyway'],
+    href: '/projects/double-entry-ledger',
+  },
+  {
+    title: 'Java Banking API Gateway',
+    subtitle: 'Reactive Edge for Banking Services',
+    description:
+      'Spring Cloud Gateway in front of the ledger — deny-by-default JWT checks, Redis rate limits shared across instances, per-route circuit breakers, and no blind retries on financial writes.',
+    tags: ['Java 21', 'Spring Cloud Gateway', 'WebFlux', 'Redis'],
+    href: '/projects/java-banking-gateway',
+  },
+  {
+    title: 'Distributed KV Store',
+    subtitle: 'Three-Node Raft Replication',
+    description:
+      'Go key-value service on etcd/Raft and gRPC — leader-only writes, majority replication, durable logs, snapshots, compaction, and follower catch-up, with go-durable-kv as the state machine.',
+    tags: ['Go', 'etcd/Raft', 'gRPC', 'Prometheus'],
+    href: '/projects/go-kv-dist',
   },
   {
     title: 'Durable KV Store',
@@ -17,28 +33,12 @@ const projects = [
     href: '/projects/go-kv-store',
   },
   {
-    title: 'ops',
+    title: 'Go-Ops CLI',
     subtitle: 'Local Process Supervisor (CLI)',
     description:
       'YAML process supervisor in one binary — PID files + SHA-256 spec digests drive reload (restart only when command/env changed); no daemon, exit codes for CI.',
     tags: ['Go', 'Cobra', 'YAML', 'CLI'],
     href: '/projects/go-ops-cli',
-  },
-  {
-    title: 'Job Processing System',
-    subtitle: 'Background Job Orchestration',
-    description:
-      'NestJS + BullMQ: priority queues, DAG workflows, exponential backoff / circuit-breaker retries, and stall recovery so crashed workers don’t lose jobs.',
-    tags: ['NestJS', 'BullMQ', 'Redis', 'PostgreSQL', 'Docker'],
-    href: '/projects/job-processing',
-  },
-  {
-    title: 'Multi-Tenant Workspace',
-    subtitle: 'SaaS Platform Architecture',
-    description:
-      'Schema-per-tenant Postgres isolation with workspace-scoped RBAC and JWT — one codebase, tenant data that can’t leak across orgs.',
-    tags: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'MinIO'],
-    href: '/projects/multi-tenant-platform',
   },
 ];
 ---
@@ -47,7 +47,7 @@ const projects = [
   <p class="section-label">Projects</p>
   <h2 class="section-title">What I've built</h2>
   <p class="text-zinc-400 max-w-2xl mb-12">
-    Systems work you can clone — storage, events, jobs, tenancy, CLI ops.
+    Open systems work you can clone — ledgers, gateways, replicated storage, and CLI ops.
   </p>
 
   <div class="space-y-6">

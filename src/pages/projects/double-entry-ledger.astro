@@ -1,0 +1,70 @@
+---
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+---
+
+<ProjectLayout
+  title="Java Double-Entry Ledger"
+  subtitle="Immutable Balanced Journal"
+  description="Spring Boot ledger that records every movement of money as an immutable, balanced journal."
+  github="https://github.com/carissaayo/double-entry-ledger"
+  tags={['Java', 'Spring Boot', 'PostgreSQL', 'Flyway', 'OAuth2']}
+>
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">The problem</h2>
+    <p class="text-zinc-400 leading-relaxed">
+      Updating two balance columns is not a ledger. A transfer has to stay balanced,
+      survive duplicate requests and concurrent spends, and leave a history that
+      cannot be edited after it posts.
+    </p>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">What it does</h2>
+    <ul class="space-y-3 text-zinc-400 text-sm leading-relaxed">
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Each transfer, deposit, and reversal commits both postings, the balance
+          cache, the idempotency record, and an outbox event in one PostgreSQL
+          transaction.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Money is integer minor units. Reusing an idempotency key with a different
+          payload returns a conflict; an identical retry returns the original
+          result.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Accounts lock in sorted order with <code class="font-mono text-cyan-400 text-xs">SELECT … FOR UPDATE</code>,
+          so concurrent spends of the last funds produce one posted transfer.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >Reversals post compensating entries instead of editing history. A scheduled
+          job reconciles cached balances against the journal.</span
+        >
+      </li>
+      <li class="flex gap-3">
+        <span class="text-cyan-400 shrink-0">▸</span>
+        <span
+          >OAuth2 scopes sit on each route, Micrometer exposes posting and outbox
+          metrics, and integration tests run against PostgreSQL in Testcontainers.</span
+        >
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2 class="text-2xl font-bold text-zinc-100 mb-4">Stack</h2>
+    <p class="text-zinc-400 text-sm">
+      Java 21 · Spring Boot · PostgreSQL · Flyway · OAuth2 · Micrometer · JUnit 5 · Testcontainers
+    </p>
+  </section>
+</ProjectLayout>
