@@ -1,11 +1,11 @@
 ---
 const navLinks = [
-  { label: 'About', href: '/#about' },
-  { label: 'Experience', href: '/#experience' },
-  { label: 'Skills', href: '/#skills' },
-  { label: 'Products', href: '/#products' },
-  { label: 'Projects', href: '/#projects' },
-  { label: 'Contact', href: '/#contact' },
+  { label: 'About', href: '/#about', section: 'about' },
+  { label: 'Experience', href: '/#experience', section: 'experience' },
+  { label: 'Skills', href: '/#skills', section: 'skills' },
+  { label: 'Products', href: '/#products', section: 'products' },
+  { label: 'Projects', href: '/#projects', section: 'projects' },
+  { label: 'Contact', href: '/#contact', section: 'contact' },
   {
     label: 'Resume',
     href: '/Yussuf_Ajao_SE_Resume_NG.pdf',
@@ -14,7 +14,7 @@ const navLinks = [
 ];
 ---
 
-<header class="fixed top-0 left-0 right-0 z-50 border-b border-zinc-800/50 bg-zinc-950/80 backdrop-blur-xl">
+<header class="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.07] bg-[#07080c]/80 backdrop-blur-xl">
   <nav class="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
     <a
       href="/"
@@ -23,12 +23,13 @@ const navLinks = [
       YA<span class="text-cyan-400">.</span>
     </a>
 
-    <div class="hidden md:flex items-center gap-8">
+    <div class="hidden md:flex items-center gap-7">
       {
         navLinks.map((link) => (
           <a
             href={link.href}
-            class="text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
+            data-nav-section={link.section || ''}
+            class="nav-link text-sm text-zinc-400 hover:text-zinc-100 transition-colors"
             {...(link.external
               ? { target: '_blank', rel: 'noopener' }
               : {})}
@@ -37,45 +38,68 @@ const navLinks = [
           </a>
         ))
       }
+
+      <button
+        type="button"
+        id="cmd-palette-trigger"
+        class="inline-flex items-center gap-2 px-2.5 py-1 text-xs font-mono text-zinc-400 bg-zinc-900/90 border border-white/[0.09] rounded-lg hover:border-cyan-400/40 hover:text-zinc-100 transition-colors"
+        aria-label="Open command palette"
+      >
+        <svg class="w-3.5 h-3.5 text-zinc-500" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+        </svg>
+        <kbd>Ctrl K</kbd>
+      </button>
     </div>
 
-    <button
-      id="menu-toggle"
-      class="md:hidden text-zinc-400 hover:text-zinc-100 transition-colors"
-      aria-label="Toggle menu"
-    >
-      <svg
-        id="menu-icon-open"
-        class="w-6 h-6"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
+    <div class="flex items-center gap-3 md:hidden">
+      <button
+        type="button"
+        id="cmd-palette-trigger-mobile"
+        class="px-2.5 py-1 text-xs font-mono text-zinc-400 bg-zinc-900/90 border border-white/[0.09] rounded-lg hover:text-zinc-100 transition-colors"
+        aria-label="Open command palette"
       >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
-      </svg>
-      <svg
-        id="menu-icon-close"
-        class="w-6 h-6 hidden"
-        fill="none"
-        viewBox="0 0 24 24"
-        stroke-width="1.5"
-        stroke="currentColor"
+        ⌘K
+      </button>
+
+      <button
+        id="menu-toggle"
+        class="text-zinc-400 hover:text-zinc-100 transition-colors"
+        aria-label="Toggle menu"
       >
-        <path
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          d="M6 18L18 6M6 6l12 12"></path>
-      </svg>
-    </button>
+        <svg
+          id="menu-icon-open"
+          class="w-6 h-6"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+        </svg>
+        <svg
+          id="menu-icon-close"
+          class="w-6 h-6 hidden"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+    </div>
   </nav>
 
   <div
     id="mobile-menu"
-    class="hidden md:hidden border-t border-zinc-800/50 bg-zinc-950/95 backdrop-blur-xl"
+    class="hidden md:hidden border-t border-white/[0.07] bg-[#07080c]/95 backdrop-blur-xl"
   >
     <div class="flex flex-col px-6 py-6 gap-5">
       {
@@ -114,4 +138,43 @@ const navLinks = [
       iconClose?.classList.add('hidden');
     });
   });
+
+  // Command palette trigger buttons
+  ['cmd-palette-trigger', 'cmd-palette-trigger-mobile'].forEach((id) => {
+    document.getElementById(id)?.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('open-command-palette'));
+    });
+  });
+
+  // Scroll-spy active section highlighting on homepage
+  const sectionLinks = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>('.nav-link[data-nav-section]')
+  ).filter((a) => a.dataset.navSection);
+
+  const observedSections = sectionLinks
+    .map((a) => document.getElementById(a.dataset.navSection!))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (observedSections.length > 0 && 'IntersectionObserver' in window) {
+    const setActive = (id: string) => {
+      sectionLinks.forEach((link) => {
+        const active = link.dataset.navSection === id;
+        link.classList.toggle('text-cyan-400', active);
+        link.classList.toggle('text-zinc-400', !active);
+      });
+    };
+
+    const spy = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActive(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: 0 }
+    );
+
+    observedSections.forEach((section) => spy.observe(section));
+  }
 </script>

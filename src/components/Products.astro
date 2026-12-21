@@ -7,18 +7,22 @@ const products = [
     urlLabel: 'peoplehq.app',
     period: 'May 2026 – Present',
     badge: 'Live product',
+    live: true,
+    highlights: ['Multi-org tenancy', 'Statutory PAYE & PDFs', 'TOTP ops console'],
     description:
-      'Multi-tenant payroll and HR SaaS for Nigerian startups and SMEs — statutory deductions, payslips, leave, payroll-linked loans, billing, and an internal operations console.',
+      'Multi-tenant payroll and HR platform for Nigerian startups and SMEs — statutory deductions, payslips, leave, payroll-linked loans, billing, and an internal operations console.',
     tags: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Next.js', 'Prisma'],
     href: '/products/peoplehq',
   },
   {
     name: 'Treasury Investment Portal',
-    role: 'Backend & Full-Stack Engineer',
+    role: 'Senior Software Engineer (Contract)',
     url: null,
     urlLabel: null,
-    period: '',
+    period: 'Aug 2026 – Present',
     badge: 'Client system',
+    live: false,
+    highlights: ['Maker-checker approvals', 'Okta SAML 2.0', 'Append-only audit'],
     description:
       'Staff and customer portal for treasury and fixed-income investments at a major African bank — maker-checker approvals, role-based access, and an append-only audit trail.',
     tags: ['NestJS', 'Next.js', 'SQL Server', 'Redis', 'BullMQ', 'SAML'],
@@ -27,43 +31,40 @@ const products = [
 ];
 ---
 
-<section id="products" class="section-container border-t border-zinc-900">
+<section id="products" class="section-container border-t border-white/[0.06] reveal">
   <p class="section-label">Products</p>
   <h2 class="section-title">What I've shipped</h2>
   <p class="text-zinc-400 max-w-2xl mb-12">
-    Production systems with real users — payroll SaaS and a bank treasury portal.
+    Production systems with real users — a live payroll platform and a bank treasury portal.
   </p>
 
-  <div class="space-y-6">
+  <div class="grid md:grid-cols-2 gap-6">
     {
       products.map((product) => (
         <a
           href={product.href}
-          class="group block p-6 md:p-8 bg-zinc-900/50 border border-cyan-500/20 rounded-xl hover:border-cyan-500/40 hover:bg-zinc-900/80 transition-all duration-200"
+          class="spotlight-card group flex flex-col justify-between p-6 md:p-8 rounded-2xl hover:-translate-y-0.5"
         >
-          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-            <div>
-              <div class="flex flex-wrap items-center gap-3 mb-2">
-                <span class="px-2.5 py-0.5 text-[10px] font-mono tracking-wider uppercase bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 rounded-md">
+          <div
+            class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"
+            aria-hidden="true"
+          />
+
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-5">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-[11px] font-mono tracking-wider uppercase bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 rounded-md">
+                  {product.live && (
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                  )}
                   {product.badge}
                 </span>
                 {product.period && (
                   <span class="text-xs font-mono text-zinc-500">{product.period}</span>
                 )}
               </div>
-              <h3 class="text-xl font-semibold text-zinc-100 group-hover:text-cyan-400 transition-colors mb-1">
-                {product.name}
-              </h3>
-              <p class="text-sm font-mono text-zinc-500">{product.role}</p>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              {product.urlLabel && (
-                <span class="text-sm font-mono text-zinc-500 group-hover:text-cyan-400/80 transition-colors hidden sm:inline">
-                  {product.urlLabel}
-                </span>
-              )}
               <svg
-                class="w-5 h-5 text-zinc-600 group-hover:text-cyan-400 transition-all group-hover:translate-x-1 mt-1"
+                class="w-5 h-5 text-zinc-600 group-hover:text-cyan-400 transition-all group-hover:translate-x-1 shrink-0"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke-width="2"
@@ -76,13 +77,35 @@ const products = [
                 />
               </svg>
             </div>
+
+            <div class="flex items-baseline justify-between gap-2 mb-1">
+              <h3 class="text-2xl font-bold text-zinc-50 group-hover:text-cyan-300 transition-colors">
+                {product.name}
+              </h3>
+              {product.urlLabel && (
+                <span class="text-xs font-mono text-zinc-500 group-hover:text-cyan-400/80 transition-colors hidden sm:inline">
+                  {product.urlLabel}
+                </span>
+              )}
+            </div>
+            <p class="text-xs font-mono text-zinc-500 mb-4">{product.role}</p>
+
+            <p class="text-zinc-400 text-sm leading-relaxed mb-5">
+              {product.description}
+            </p>
+
+            <div class="flex flex-wrap gap-2 mb-6">
+              {product.highlights.map((item) => (
+                <span class="px-2.5 py-1 text-[11px] font-medium bg-cyan-500/[0.06] border border-cyan-500/20 rounded-full text-cyan-200/90">
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
-          <p class="text-zinc-400 text-sm leading-relaxed mb-5 max-w-3xl">
-            {product.description}
-          </p>
-          <div class="flex flex-wrap gap-2">
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-white/[0.06]">
             {product.tags.map((tag) => (
-              <span class="px-2.5 py-1 text-xs font-mono bg-zinc-800/80 border border-zinc-700/50 rounded-md text-zinc-400">
+              <span class="px-2.5 py-1 text-xs font-mono bg-zinc-900/90 border border-white/[0.07] rounded-md text-zinc-400">
                 {tag}
               </span>
             ))}

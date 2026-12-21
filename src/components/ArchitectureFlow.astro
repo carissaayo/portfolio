@@ -1,0 +1,145 @@
+---
+export interface FlowNode {
+  label: string;
+  role: string;
+  detail: string;
+  guarantee: string;
+}
+
+interface Props {
+  title?: string;
+  nodes: FlowNode[];
+}
+
+const { title = 'Interactive Architecture', nodes } = Astro.props;
+const flowId = `arch-flow-${Math.random().toString(36).slice(2, 8)}`;
+---
+
+<section class="mb-12">
+  <div class="flex items-center justify-between gap-4 mb-4">
+    <h2 class="text-2xl font-bold text-zinc-100">{title}</h2>
+    <span class="text-xs font-mono text-zinc-500">Click a node to inspect</span>
+  </div>
+
+  <div
+    class="arch-flow spotlight-card rounded-2xl p-5 md:p-6"
+    data-flow-id={flowId}
+  >
+    <div
+      class="flex flex-wrap items-center gap-2 md:gap-2.5 mb-5"
+      role="tablist"
+      aria-label={title}
+    >
+      {
+        nodes.map((node, index) => (
+          <>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              data-node-index={index}
+              data-label={node.label}
+              data-role={node.role}
+              data-detail={node.detail}
+              data-guarantee={node.guarantee}
+              class={`arch-node-btn px-3.5 py-2 rounded-xl border text-left transition-all ${
+                index === 0
+                  ? 'bg-cyan-500/15 border-cyan-400/60 text-cyan-200 shadow-[0_0_20px_-8px_rgba(6,182,212,0.8)]'
+                  : 'bg-zinc-900/80 border-white/[0.08] text-zinc-300 hover:border-white/[0.2] hover:text-white'
+              }`}
+            >
+              <span class="block text-[10px] font-mono uppercase tracking-wider text-zinc-500">
+                0{index + 1} · {node.role}
+              </span>
+              <span class="block text-xs sm:text-sm font-semibold mt-0.5">
+                {node.label}
+              </span>
+            </button>
+            {index < nodes.length - 1 && (
+              <svg
+                class="w-4 h-4 text-zinc-600 shrink-0 hidden sm:block"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                />
+              </svg>
+            )}
+          </>
+        ))
+      }
+    </div>
+
+    <div
+      class="arch-panel rounded-xl bg-zinc-950/80 border border-white/[0.07] p-4 md:p-5"
+      role="tabpanel"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <p class="arch-panel-title text-sm font-semibold text-zinc-100">
+          {nodes[0]?.label}
+        </p>
+        <span class="arch-panel-guarantee px-2.5 py-0.5 text-[11px] font-mono rounded-md bg-cyan-500/10 border border-cyan-500/25 text-cyan-300">
+          {nodes[0]?.guarantee}
+        </span>
+      </div>
+      <p class="arch-panel-detail text-sm text-zinc-400 leading-relaxed">
+        {nodes[0]?.detail}
+      </p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.arch-flow').forEach((container) => {
+    const buttons = Array.from(
+      container.querySelectorAll<HTMLButtonElement>('.arch-node-btn')
+    );
+    const titleEl = container.querySelector<HTMLElement>('.arch-panel-title');
+    const guaranteeEl = container.querySelector<HTMLElement>('.arch-panel-guarantee');
+    const detailEl = container.querySelector<HTMLElement>('.arch-panel-detail');
+
+    const selectNode = (idx: number) => {
+      const target = buttons[idx];
+      if (!target) return;
+
+      buttons.forEach((btn, i) => {
+        const active = i === idx;
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.classList.toggle('bg-cyan-500/15', active);
+        btn.classList.toggle('border-cyan-400/60', active);
+        btn.classList.toggle('text-cyan-200', active);
+        btn.classList.toggle('shadow-[0_0_20px_-8px_rgba(6,182,212,0.8)]', active);
+        btn.classList.toggle('bg-zinc-900/80', !active);
+        btn.classList.toggle('border-white/[0.08]', !active);
+        btn.classList.toggle('text-zinc-300', !active);
+      });
+
+      if (titleEl) titleEl.textContent = target.dataset.label || '';
+      if (guaranteeEl) guaranteeEl.textContent = target.dataset.guarantee || '';
+      if (detailEl) detailEl.textContent = target.dataset.detail || '';
+    };
+
+    buttons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => selectNode(idx));
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          const next = (idx + 1) % buttons.length;
+          selectNode(next);
+          buttons[next]?.focus();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          const prev = (idx - 1 + buttons.length) % buttons.length;
+          selectNode(prev);
+          buttons[prev]?.focus();
+        }
+      });
+    });
+  });
+</script>

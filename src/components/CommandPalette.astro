@@ -1,0 +1,228 @@
+---
+const items = [
+  { group: 'Sections', label: 'About', href: '/#about', keywords: 'bio who profile' },
+  { group: 'Sections', label: 'Experience', href: '/#experience', keywords: 'work jobs credlock antertech' },
+  { group: 'Sections', label: 'Skills', href: '/#skills', keywords: 'stack languages tools' },
+  { group: 'Sections', label: 'Products', href: '/#products', keywords: 'shipped apps' },
+  { group: 'Sections', label: 'Projects', href: '/#projects', keywords: 'open source github' },
+  { group: 'Sections', label: 'Contact', href: '/#contact', keywords: 'email social links' },
+  { group: 'Products', label: 'PeopleHQ', href: '/products/peoplehq', keywords: 'payroll hr saas' },
+  { group: 'Products', label: 'Treasury Investment Portal', href: '/products/treasury-portal', keywords: 'bank fixed-income saml maker-checker' },
+  { group: 'Projects', label: 'Java Double-Entry Ledger', href: '/projects/double-entry-ledger', keywords: 'java spring boot postgres journal' },
+  { group: 'Projects', label: 'Java Banking API Gateway', href: '/projects/java-banking-gateway', keywords: 'java spring cloud gateway webflux redis' },
+  { group: 'Projects', label: 'Distributed KV Store', href: '/projects/go-kv-dist', keywords: 'go raft grpc distributed' },
+  { group: 'Projects', label: 'Durable KV Store', href: '/projects/go-kv-store', keywords: 'go wal storage snapshots' },
+  { group: 'Projects', label: 'Go-Ops CLI', href: '/projects/go-ops-cli', keywords: 'go cli supervisor yaml' },
+  { group: 'Actions', label: 'Copy Email (ajaoyussufayo@gmail.com)', action: 'copy-email', keywords: 'mail contact' },
+  { group: 'Actions', label: 'Open Resume PDF', href: '/Yussuf_Ajao_SE_Resume_NG.pdf', external: true, keywords: 'cv pdf download' },
+];
+---
+
+<div
+  id="cmd-palette-backdrop"
+  class="fixed inset-0 z-[70] hidden bg-black/70 backdrop-blur-sm p-4 sm:p-6 pt-[12vh]"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="cmd-palette-label"
+>
+  <div
+    class="mx-auto max-w-lg rounded-2xl bg-[#0d0f15] border border-white/[0.12] shadow-2xl overflow-hidden"
+    id="cmd-palette-panel"
+  >
+    <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.08]">
+      <svg class="w-4 h-4 text-zinc-500 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+      </svg>
+      <label id="cmd-palette-label" for="cmd-palette-input" class="sr-only">
+        Search sections, projects, or actions
+      </label>
+      <input
+        id="cmd-palette-input"
+        type="text"
+        placeholder="Jump to section, project, or action..."
+        autocomplete="off"
+        class="w-full bg-transparent text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none"
+      />
+      <kbd class="px-1.5 py-0.5 text-[10px] font-mono text-zinc-500 bg-zinc-900 border border-white/[0.08] rounded">
+        ESC
+      </kbd>
+    </div>
+
+    <ul
+      id="cmd-palette-list"
+      class="max-h-80 overflow-y-auto p-2 space-y-0.5"
+      role="listbox"
+    >
+      {
+        items.map((item, idx) => (
+          <li
+            class="cmd-item"
+            data-label={item.label.toLowerCase()}
+            data-keywords={`${item.group} ${item.label} ${item.keywords}`.toLowerCase()}
+            data-href={item.href || ''}
+            data-external={item.external ? 'true' : 'false'}
+            data-action={item.action || ''}
+          >
+            <button
+              type="button"
+              role="option"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              class="cmd-item-btn w-full flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg text-left text-sm text-zinc-300 hover:bg-cyan-500/10 hover:text-cyan-200 transition-colors"
+            >
+              <span class="truncate">{item.label}</span>
+              <span class="text-[10px] font-mono uppercase tracking-wider text-zinc-500 shrink-0">
+                {item.group}
+              </span>
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      id="cmd-palette-empty"
+      class="hidden px-4 py-8 text-center text-sm text-zinc-500"
+    >
+      No matching results.
+    </div>
+
+    <div class="flex items-center justify-between px-4 py-2.5 border-t border-white/[0.06] text-[11px] font-mono text-zinc-500">
+      <span>↑↓ navigate · ↵ select</span>
+      <span id="cmd-palette-toast" class="text-cyan-400"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+  const backdrop = document.getElementById('cmd-palette-backdrop');
+  const input = document.getElementById('cmd-palette-input') as HTMLInputElement | null;
+  const listItems = Array.from(document.querySelectorAll<HTMLLIElement>('.cmd-item'));
+  const emptyEl = document.getElementById('cmd-palette-empty');
+  const toastEl = document.getElementById('cmd-palette-toast');
+
+  let activeIdx = 0;
+
+  const getVisibleItems = () =>
+    listItems.filter((li) => !li.classList.contains('hidden'));
+
+  const highlightActive = () => {
+    const visible = getVisibleItems();
+    if (visible.length === 0) return;
+    activeIdx = ((activeIdx % visible.length) + visible.length) % visible.length;
+
+    visible.forEach((li, idx) => {
+      const btn = li.querySelector<HTMLButtonElement>('.cmd-item-btn');
+      const isSelected = idx === activeIdx;
+      btn?.setAttribute('aria-selected', isSelected ? 'true' : 'false');
+      btn?.classList.toggle('bg-cyan-500/15', isSelected);
+      btn?.classList.toggle('text-cyan-200', isSelected);
+      if (isSelected) {
+        li.scrollIntoView({ block: 'nearest' });
+      }
+    });
+  };
+
+  const openPalette = () => {
+    if (!backdrop || !input) return;
+    backdrop.classList.remove('hidden');
+    input.value = '';
+    if (toastEl) toastEl.textContent = '';
+    listItems.forEach((li) => li.classList.remove('hidden'));
+    emptyEl?.classList.add('hidden');
+    activeIdx = 0;
+    highlightActive();
+    requestAnimationFrame(() => input.focus());
+  };
+
+  const closePalette = () => {
+    backdrop?.classList.add('hidden');
+  };
+
+  const executeItem = async (li: HTMLLIElement) => {
+    const action = li.dataset.action;
+    const href = li.dataset.href;
+    const external = li.dataset.external === 'true';
+
+    if (action === 'copy-email') {
+      try {
+        await navigator.clipboard.writeText('ajaoyussufayo@gmail.com');
+        if (toastEl) toastEl.textContent = 'Email copied!';
+        setTimeout(() => closePalette(), 700);
+      } catch {
+        window.location.href = 'mailto:ajaoyussufayo@gmail.com';
+        closePalette();
+      }
+      return;
+    }
+
+    if (href) {
+      closePalette();
+      if (external) {
+        window.open(href, '_blank', 'noopener');
+      } else {
+        window.location.href = href;
+      }
+    }
+  };
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (backdrop?.classList.contains('hidden')) {
+        openPalette();
+      } else {
+        closePalette();
+      }
+      return;
+    }
+
+    if (backdrop?.classList.contains('hidden')) return;
+
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closePalette();
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      activeIdx += 1;
+      highlightActive();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      activeIdx -= 1;
+      highlightActive();
+    } else if (e.key === 'Enter') {
+      const visible = getVisibleItems();
+      const target = visible[activeIdx];
+      if (target) {
+        e.preventDefault();
+        executeItem(target);
+      }
+    }
+  });
+
+  window.addEventListener('open-command-palette', openPalette);
+
+  backdrop?.addEventListener('click', (e) => {
+    if (e.target === backdrop) closePalette();
+  });
+
+  input?.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    listItems.forEach((li) => {
+      const hay = li.dataset.keywords || '';
+      const match = !q || hay.includes(q);
+      li.classList.toggle('hidden', !match);
+      if (match) visibleCount += 1;
+    });
+
+    emptyEl?.classList.toggle('hidden', visibleCount > 0);
+    activeIdx = 0;
+    highlightActive();
+  });
+
+  listItems.forEach((li) => {
+    const btn = li.querySelector<HTMLButtonElement>('.cmd-item-btn');
+    btn?.addEventListener('click', () => executeItem(li));
+  });
+</script>

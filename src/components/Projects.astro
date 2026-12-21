@@ -1,8 +1,12 @@
 ---
+const filters = ['All', 'Java', 'Go', 'Distributed Systems'];
+
 const projects = [
   {
     title: 'Java Double-Entry Ledger',
     subtitle: 'Immutable Balanced Journal',
+    featured: true,
+    categories: ['Java', 'Distributed Systems'],
     description:
       'Spring Boot ledger that posts transfers, deposits, and reversals as immutable journals — both postings, the balance cache, the idempotency record, and an outbox event commit in one transaction.',
     tags: ['Java', 'Spring Boot', 'PostgreSQL', 'Flyway'],
@@ -11,6 +15,8 @@ const projects = [
   {
     title: 'Java Banking API Gateway',
     subtitle: 'Reactive Edge for Banking Services',
+    featured: true,
+    categories: ['Java', 'Distributed Systems'],
     description:
       'Spring Cloud Gateway in front of the ledger — deny-by-default JWT checks, Redis rate limits shared across instances, per-route circuit breakers, and no blind retries on financial writes.',
     tags: ['Java 21', 'Spring Cloud Gateway', 'WebFlux', 'Redis'],
@@ -19,6 +25,8 @@ const projects = [
   {
     title: 'Distributed KV Store',
     subtitle: 'Three-Node Raft Replication',
+    featured: false,
+    categories: ['Go', 'Distributed Systems'],
     description:
       'Go key-value service on etcd/Raft and gRPC — leader-only writes, majority replication, durable logs, snapshots, compaction, and follower catch-up, with go-durable-kv as the state machine.',
     tags: ['Go', 'etcd/Raft', 'gRPC', 'Prometheus'],
@@ -27,6 +35,8 @@ const projects = [
   {
     title: 'Durable KV Store',
     subtitle: 'WAL, Snapshots & Crash Recovery',
+    featured: false,
+    categories: ['Go'],
     description:
       'Stdlib Go KV: WAL append-before-apply with CRC32, atomic snapshot rename, SyncAlways/Periodic/None — kill the process mid-write and replay still restores state.',
     tags: ['Go', 'WAL', 'stdlib', 'HTTP'],
@@ -35,6 +45,8 @@ const projects = [
   {
     title: 'Go-Ops CLI',
     subtitle: 'Local Process Supervisor (CLI)',
+    featured: false,
+    categories: ['Go'],
     description:
       'YAML process supervisor in one binary — PID files + SHA-256 spec digests drive reload (restart only when command/env changed); no daemon, exit codes for CI.',
     tags: ['Go', 'Cobra', 'YAML', 'CLI'],
@@ -43,47 +55,82 @@ const projects = [
 ];
 ---
 
-<section id="projects" class="section-container border-t border-zinc-900">
-  <p class="section-label">Projects</p>
-  <h2 class="section-title">What I've built</h2>
-  <p class="text-zinc-400 max-w-2xl mb-12">
-    Open systems work you can clone — ledgers, gateways, replicated storage, and CLI ops.
-  </p>
+<section id="projects" class="section-container border-t border-white/[0.06] reveal">
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
+    <div>
+      <p class="section-label">Projects</p>
+      <h2 class="section-title">What I've built</h2>
+      <p class="text-zinc-400 max-w-xl">
+        Open systems work you can clone — ledgers, gateways, replicated storage, and CLI ops.
+      </p>
+    </div>
 
-  <div class="space-y-6">
+    <div
+      class="flex flex-wrap gap-2"
+      role="tablist"
+      aria-label="Filter projects by technology"
+      id="project-filters"
+    >
+      {
+        filters.map((filter, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-filter={filter}
+            class={`project-filter-btn px-3.5 py-1.5 text-xs font-mono rounded-lg border transition-all ${
+              idx === 0
+                ? 'bg-cyan-500/15 border-cyan-400/50 text-cyan-300'
+                : 'bg-zinc-900/70 border-white/[0.08] text-zinc-400 hover:text-zinc-200 hover:border-white/[0.18]'
+            }`}
+          >
+            {filter}
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-6 gap-5" id="project-grid">
     {
       projects.map((project) => (
         <a
           href={project.href}
-          class="group block p-6 md:p-8 bg-zinc-900/50 border border-zinc-800/80 rounded-xl hover:border-zinc-700 hover:bg-zinc-900/80 transition-all duration-200"
+          data-categories={project.categories.join(',')}
+          class={`project-card spotlight-card group flex flex-col justify-between p-6 md:p-7 rounded-2xl hover:-translate-y-0.5 ${
+            project.featured ? 'md:col-span-3' : 'md:col-span-2'
+          }`}
         >
-          <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-            <div>
-              <h3 class="text-xl font-semibold text-zinc-100 group-hover:text-cyan-400 transition-colors mb-1">
-                {project.title}
-              </h3>
-              <p class="text-sm font-mono text-zinc-500">{project.subtitle}</p>
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-lg md:text-xl font-bold text-zinc-100 group-hover:text-cyan-300 transition-colors mb-1">
+                  {project.title}
+                </h3>
+                <p class="text-xs font-mono text-zinc-500">{project.subtitle}</p>
+              </div>
+              <svg
+                class="w-5 h-5 text-zinc-600 group-hover:text-cyan-400 transition-all group-hover:translate-x-1 shrink-0 mt-0.5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke-width="2"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+                />
+              </svg>
             </div>
-            <svg
-              class="w-5 h-5 text-zinc-600 group-hover:text-cyan-400 transition-all group-hover:translate-x-1 shrink-0 mt-1"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke-width="2"
-              stroke="currentColor"
-            >
-              <path
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
-              />
-            </svg>
+            <p class="text-zinc-400 text-sm leading-relaxed mb-6">
+              {project.description}
+            </p>
           </div>
-          <p class="text-zinc-400 text-sm leading-relaxed mb-5 max-w-3xl">
-            {project.description}
-          </p>
-          <div class="flex flex-wrap gap-2">
+
+          <div class="flex flex-wrap gap-2 pt-4 border-t border-white/[0.06]">
             {project.tags.map((tag) => (
-              <span class="px-2.5 py-1 text-xs font-mono bg-zinc-800/80 border border-zinc-700/50 rounded-md text-zinc-400">
+              <span class="px-2.5 py-1 text-xs font-mono bg-zinc-900/90 border border-white/[0.07] rounded-md text-zinc-400">
                 {tag}
               </span>
             ))}
@@ -93,3 +140,42 @@ const projects = [
     }
   </div>
 </section>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('.project-filter-btn');
+  const projectCards = document.querySelectorAll<HTMLAnchorElement>('.project-card');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter || 'All';
+
+      filterBtns.forEach((b) => {
+        const isActive = b === btn;
+        b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        b.classList.toggle('bg-cyan-500/15', isActive);
+        b.classList.toggle('border-cyan-400/50', isActive);
+        b.classList.toggle('text-cyan-300', isActive);
+        b.classList.toggle('bg-zinc-900/70', !isActive);
+        b.classList.toggle('border-white/[0.08]', !isActive);
+        b.classList.toggle('text-zinc-400', !isActive);
+      });
+
+      projectCards.forEach((card) => {
+        const cats = (card.dataset.categories || '').split(',');
+        const matches = selected === 'All' || cats.includes(selected);
+        card.classList.toggle('hidden', !matches);
+        if (selected !== 'All') {
+          card.classList.remove('md:col-span-2');
+          card.classList.add('md:col-span-3');
+        } else {
+          // Restore asymmetric Bento spans when viewing All
+          const isFeatured =
+            card.getAttribute('href')?.includes('double-entry-ledger') ||
+            card.getAttribute('href')?.includes('java-banking-gateway');
+          card.classList.toggle('md:col-span-3', !!isFeatured);
+          card.classList.toggle('md:col-span-2', !isFeatured);
+        }
+      });
+    });
+  });
+</script>

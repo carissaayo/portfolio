@@ -2,10 +2,12 @@
 const skillGroups = [
   {
     category: 'Languages',
+    summary: 'Typed backends, systems, and web',
     skills: ['Go', 'Java', 'TypeScript', 'JavaScript', 'Python', 'SQL'],
   },
   {
     category: 'Backend',
+    summary: 'APIs, gateways, and RPC services',
     skills: [
       'NestJS',
       'Spring Boot',
@@ -19,10 +21,12 @@ const skillGroups = [
   },
   {
     category: 'Data & systems',
+    summary: 'Relational, caching, and queues',
     skills: ['PostgreSQL', 'SQL Server', 'MongoDB', 'Redis', 'BullMQ', 'pgvector'],
   },
   {
     category: 'Security, infra & frontend',
+    summary: 'Auth, testing, observability, and UI',
     skills: [
       'OAuth2/JWT',
       'SAML',
@@ -40,20 +44,32 @@ const skillGroups = [
 ];
 ---
 
-<section id="skills" class="section-container border-t border-zinc-900">
+<section id="skills" class="section-container border-t border-white/[0.06] reveal">
   <p class="section-label">Skills</p>
   <h2 class="section-title">What I work with</h2>
+  <p class="text-zinc-400 max-w-2xl mb-10">
+    Click any category to focus it — tools I use across APIs, data systems, and web apps.
+  </p>
 
-  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+  <div class="grid sm:grid-cols-2 gap-5" id="skills-grid">
     {
       skillGroups.map((group) => (
-        <div class="space-y-4">
-          <h3 class="text-sm font-mono text-zinc-500 tracking-wider">
-            {group.category}
-          </h3>
+        <div
+          class="skill-group spotlight-card rounded-2xl p-6 cursor-pointer transition-opacity duration-200"
+          data-skill-group={group.category}
+          tabindex="0"
+          role="button"
+          aria-pressed="false"
+        >
+          <div class="flex items-baseline justify-between gap-2 mb-4">
+            <h3 class="text-sm font-mono text-cyan-400 tracking-wider uppercase">
+              {group.category}
+            </h3>
+            <span class="text-xs text-zinc-500">{group.summary}</span>
+          </div>
           <div class="flex flex-wrap gap-2">
             {group.skills.map((skill) => (
-              <span class="px-3 py-1.5 text-sm bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-300 hover:border-zinc-700 transition-colors">
+              <span class="px-3 py-1.5 text-xs font-mono bg-zinc-900/90 border border-white/[0.08] rounded-lg text-zinc-300 hover:border-cyan-400/40 hover:text-cyan-200 transition-colors">
                 {skill}
               </span>
             ))}
@@ -63,3 +79,32 @@ const skillGroups = [
     }
   </div>
 </section>
+
+<script>
+  const groups = document.querySelectorAll<HTMLElement>('.skill-group');
+  let activeGroup: string | null = null;
+
+  const toggleGroup = (card: HTMLElement) => {
+    const name = card.dataset.skillGroup || null;
+    activeGroup = activeGroup === name ? null : name;
+
+    groups.forEach((g) => {
+      const isSelected = activeGroup !== null && g.dataset.skillGroup === activeGroup;
+      const isDimmed = activeGroup !== null && !isSelected;
+      g.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      g.classList.toggle('opacity-40', isDimmed);
+      g.classList.toggle('ring-1', isSelected);
+      g.classList.toggle('ring-cyan-400/50', isSelected);
+    });
+  };
+
+  groups.forEach((card) => {
+    card.addEventListener('click', () => toggleGroup(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleGroup(card);
+      }
+    });
+  });
+</script>

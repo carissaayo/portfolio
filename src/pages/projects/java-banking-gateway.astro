@@ -1,5 +1,44 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
+
+const flowNodes = [
+  {
+    label: 'Client',
+    role: 'Ingress',
+    guarantee: 'Strict envelope & size limits',
+    detail:
+      'Rejects oversized payloads, conflicting Content-Length/Transfer-Encoding headers, and tokens passed via query params before any routing or auth work begins.',
+  },
+  {
+    label: 'OAuth2 JWT Gate',
+    role: 'Edge Security',
+    guarantee: 'Deny-by-default routes',
+    detail:
+      'Validates JWT signature, issuer, audience, expiry, and route-specific scopes using cached JWKS keys. Any route without an explicit policy is rejected.',
+  },
+  {
+    label: 'Redis Rate Limiter',
+    role: 'Traffic Policy',
+    guarantee: 'Fail-closed on sensitive routes',
+    detail:
+      'Enforces distributed token-bucket quotas keyed by authenticated identity and route across gateway instances, with explicit fail-closed policy on transfer and ops routes.',
+  },
+  {
+    label: 'Resilience4j Breaker',
+    role: 'Fault Isolation',
+    guarantee: 'No blind financial write retries',
+    detail:
+      'Applies per-route connection/response timeouts and circuit breakers returning RFC 9457 problem details. Automatic retries are restricted to safe reads — never ambiguous transfer timeouts.',
+  },
+  {
+    label: 'Upstream Ledger',
+    role: 'Downstream',
+    guarantee: 'Correlation & W3C traceparent',
+    detail:
+      'Forwards Idempotency-Key unchanged along with validated X-Correlation-ID and traceparent headers while keeping auth headers, cookies, and request bodies out of access logs.',
+  },
+];
 ---
 
 <ProjectLayout
@@ -17,6 +56,8 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
       a payment just because the upstream timed out.
     </p>
   </section>
+
+  <ArchitectureFlow title="Gateway Request Pipeline" nodes={flowNodes} />
 
   <section class="mb-12">
     <h2 class="text-2xl font-bold text-zinc-100 mb-4">What it does</h2>

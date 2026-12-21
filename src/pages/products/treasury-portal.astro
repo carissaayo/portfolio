@@ -1,5 +1,37 @@
 ---
 import ProductLayout from '../../layouts/ProductLayout.astro';
+import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
+
+const flowNodes = [
+  {
+    label: 'Staff & Customers',
+    role: 'Next.js Portal',
+    guarantee: 'Okta SAML 2.0 SSO',
+    detail:
+      'Staff authenticate through Okta over SAML 2.0 with branch or head-office scope, while customers interact through dedicated investment and bid views.',
+  },
+  {
+    label: 'NestJS API',
+    role: 'Policy & Approvals',
+    guarantee: 'Self-approval blocked at API',
+    detail:
+      'Enforces role- and scope-based access control and maker-checker rules on every approval endpoint so a maker can never approve their own submission.',
+  },
+  {
+    label: 'SQL Server & Leases',
+    role: 'Persistence',
+    guarantee: 'Append-only audit + single-run jobs',
+    detail:
+      'Records every state transition in an append-only audit log, keeps money operations idempotent, and uses database leases so two servers never run the same scheduled job.',
+  },
+  {
+    label: 'Redis & BullMQ Workers',
+    role: 'Async & Limits',
+    guarantee: 'Shared limits + queued exports',
+    detail:
+      'Shares rate limits across API instances in Redis and offloads heavy MIS reports and list exports (PDF, CSV, Excel) to queued background workers.',
+  },
+];
 ---
 
 <ProductLayout
@@ -18,6 +50,8 @@ import ProductLayout from '../../layouts/ProductLayout.astro';
       state change is attributable.
     </p>
   </section>
+
+  <ArchitectureFlow title="System Flow" nodes={flowNodes} />
 
   <section class="mb-12">
     <h2 class="text-2xl font-bold text-zinc-100 mb-4">What shipped</h2>

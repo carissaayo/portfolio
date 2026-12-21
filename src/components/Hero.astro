@@ -1,56 +1,85 @@
-<section class="relative min-h-screen flex items-center justify-center px-6 dot-pattern">
+---
+const metrics = [
+  { value: '5+ yrs', label: 'Production engineering' },
+  { value: '10,000+', label: 'Loans supported' },
+  { value: '₦1B+', label: 'Volume processed' },
+  { value: '99.9%', label: 'Production uptime' },
+];
+---
+
+<section class="relative min-h-screen flex items-center justify-center px-6 pt-28 pb-16 dot-pattern overflow-hidden">
   <div
-    class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_rgba(6,182,212,0.07)_0%,_transparent_60%)]"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(6,182,212,0.12)_0%,_transparent_60%)]"
+    aria-hidden="true"
   >
   </div>
 
-  <div class="relative max-w-3xl mx-auto text-center">
+  <div class="relative max-w-4xl mx-auto text-center">
+    <div
+      class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-zinc-900/80 border border-white/[0.08] text-xs font-mono text-zinc-300 mb-7 opacity-0 animate-fade-in"
+    >
+      <span class="relative flex h-2 w-2">
+        <span
+          class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"
+        ></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+      </span>
+      Open to Senior Software Engineer roles · Lagos, NG
+    </div>
+
     <p
-      class="text-cyan-400 font-mono text-sm mb-5 tracking-widest uppercase opacity-0 animate-fade-in"
+      class="text-cyan-400 font-mono text-xs sm:text-sm mb-4 tracking-[0.2em] uppercase opacity-0 animate-fade-in"
     >
       Senior Software Engineer
     </p>
 
     <h1
-      class="text-5xl md:text-7xl font-bold text-zinc-50 mb-8 leading-[1.1] tracking-tight opacity-0 animate-fade-in-delay"
+      class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-transparent bg-clip-text bg-gradient-to-b from-white via-zinc-100 to-zinc-400 mb-6 leading-[1.08] tracking-tight opacity-0 animate-fade-in-delay"
     >
       Yussuf Ajao
     </h1>
 
     <p
-      class="text-lg md:text-xl text-zinc-400 max-w-2xl mx-auto mb-4 leading-relaxed opacity-0 animate-fade-in-delay-2"
+      class="text-lg md:text-xl text-zinc-300/90 max-w-2xl mx-auto mb-4 leading-relaxed opacity-0 animate-fade-in-delay-2"
     >
       I build reliable software end to end — APIs, data-intensive systems,
       background pipelines, and the web apps people use every day.
     </p>
 
-    <p class="text-sm text-zinc-500 max-w-xl mx-auto mb-12 opacity-0 animate-fade-in-delay-2">
+    <p class="text-sm text-zinc-500 max-w-xl mx-auto mb-10 opacity-0 animate-fade-in-delay-2">
       Building
-      <a href="/products/peoplehq" class="text-zinc-400 hover:text-cyan-400 transition-colors">PeopleHQ</a>
+      <a href="/products/peoplehq" class="text-zinc-300 hover:text-cyan-400 transition-colors underline underline-offset-4 decoration-zinc-700">PeopleHQ</a>
       and a treasury portal for a major African bank.
-      At Credlock: 10,000+ loans, ₦1B+ processed, 99.9% uptime. TypeScript, Go, Java, React, Next.js, PostgreSQL, Redis.
+      TypeScript, Go, Java, React, Next.js, PostgreSQL, Redis.
     </p>
 
     <div
-      class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 opacity-0 animate-fade-in-delay-2"
+      class="flex flex-wrap items-center justify-center gap-3.5 mb-12 opacity-0 animate-fade-in-delay-2"
     >
       <a
         href="#products"
-        class="w-full sm:w-auto px-8 py-3.5 bg-cyan-500 text-zinc-950 font-semibold rounded-lg hover:bg-cyan-400 transition-colors text-center"
+        class="w-full sm:w-auto px-7 py-3 bg-cyan-500 text-zinc-950 font-semibold rounded-lg hover:bg-cyan-400 transition-colors text-center shadow-[0_0_24px_-6px_rgba(6,182,212,0.65)]"
       >
         View Products
       </a>
-      <a
-        href="#contact"
-        class="w-full sm:w-auto px-8 py-3.5 border border-zinc-700 text-zinc-300 font-medium rounded-lg hover:border-zinc-500 hover:text-zinc-100 transition-colors text-center"
+
+      <button
+        type="button"
+        id="hero-copy-email"
+        data-email="ajaoyussufayo@gmail.com"
+        class="w-full sm:w-auto px-6 py-3 bg-zinc-900/80 border border-white/[0.1] text-zinc-200 font-medium rounded-lg hover:border-cyan-400/40 hover:text-white transition-all inline-flex items-center justify-center gap-2"
       >
-        Get in Touch
-      </a>
+        <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 7.5V6.108c0-1.135.845-2.098 1.976-2.192.373-.03.748-.057 1.123-.08M15.75 18H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08M15.75 18.75v-1.875a3.375 3.375 0 00-3.375-3.375h-1.5a1.125 1.125 0 01-1.125-1.125v-1.5A3.375 3.375 0 006.375 7.5H5.25m11.9-3.664A2.251 2.251 0 0015 2.25h-1.5a2.251 2.251 0 00-2.15 1.586m5.8 0c.065.21.1.433.1.664v.75h-6V4.5c0-.231.035-.454.1-.664M6.75 7.5H4.875c-.621 0-1.125.504-1.125 1.125v12c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V16.5a9 9 0 00-9-9z" />
+        </svg>
+        <span id="hero-copy-label">Copy Email</span>
+      </button>
+
       <a
         href="/Yussuf_Ajao_SE_Resume_NG.pdf"
         target="_blank"
         rel="noopener"
-        class="w-full sm:w-auto px-8 py-3.5 border border-zinc-700 text-zinc-300 font-medium rounded-lg hover:border-zinc-500 hover:text-zinc-100 transition-colors text-center inline-flex items-center justify-center gap-2"
+        class="w-full sm:w-auto px-6 py-3 border border-white/[0.1] text-zinc-300 font-medium rounded-lg hover:border-zinc-500 hover:text-zinc-100 transition-colors text-center inline-flex items-center justify-center gap-2"
       >
         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -59,12 +88,26 @@
       </a>
     </div>
 
+    <!-- Key Impact Strip -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5 max-w-3xl mx-auto mb-12 opacity-0 animate-fade-in-delay-2">
+      {
+        metrics.map((metric) => (
+          <div class="spotlight-card rounded-xl px-4 py-4 text-left">
+            <p class="text-2xl font-bold text-zinc-50 font-mono tracking-tight">
+              {metric.value}
+            </p>
+            <p class="text-xs text-zinc-500 mt-1">{metric.label}</p>
+          </div>
+        ))
+      }
+    </div>
+
     <div class="flex items-center justify-center gap-6">
       <a
         href="https://github.com/carissaayo"
         target="_blank"
         rel="noopener"
-        class="text-zinc-600 hover:text-zinc-300 transition-colors"
+        class="text-zinc-500 hover:text-zinc-200 transition-colors"
         aria-label="GitHub"
       >
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -77,7 +120,7 @@
         href="https://linkedin.com/in/yussufajao"
         target="_blank"
         rel="noopener"
-        class="text-zinc-600 hover:text-zinc-300 transition-colors"
+        class="text-zinc-500 hover:text-zinc-200 transition-colors"
         aria-label="LinkedIn"
       >
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -90,7 +133,7 @@
         href="https://x.com/yussufajao"
         target="_blank"
         rel="noopener"
-        class="text-zinc-600 hover:text-zinc-300 transition-colors"
+        class="text-zinc-500 hover:text-zinc-200 transition-colors"
         aria-label="X / Twitter"
       >
         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -102,3 +145,23 @@
     </div>
   </div>
 </section>
+
+<script>
+  const copyBtn = document.getElementById('hero-copy-email');
+  const copyLabel = document.getElementById('hero-copy-label');
+
+  copyBtn?.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email') || 'ajaoyussufayo@gmail.com';
+    try {
+      await navigator.clipboard.writeText(email);
+      if (copyLabel) {
+        copyLabel.textContent = 'Copied!';
+        setTimeout(() => {
+          copyLabel.textContent = 'Copy Email';
+        }, 1800);
+      }
+    } catch {
+      window.location.href = `mailto:${email}`;
+    }
+  });
+</script>

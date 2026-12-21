@@ -1,5 +1,44 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
+
+const flowNodes = [
+  {
+    label: 'API Client',
+    role: 'Caller',
+    guarantee: 'Idempotency-Key required',
+    detail:
+      'Every transfer and reversal carries a client-supplied Idempotency-Key and OAuth2 bearer token. Identical retries return the original committed response; changed payloads with the same key return 409 Conflict.',
+  },
+  {
+    label: 'Transfer API',
+    role: 'Validation & Scopes',
+    guarantee: 'Minor-unit integer money',
+    detail:
+      'Validates OAuth2 scopes per route, ISO currency codes, and positive integer minor-unit amounts (BIGINT/long — never floating point) before entering the transactional posting service.',
+  },
+  {
+    label: 'Sorted Row Locks',
+    role: 'Concurrency',
+    guarantee: 'Deadlock-safe ordering',
+    detail:
+      'Sorts source and destination account IDs deterministically and acquires SELECT ... FOR UPDATE locks in that order, ensuring concurrent spends of the last funds produce one posted transfer.',
+  },
+  {
+    label: 'Balanced Journal & Cache',
+    role: 'Accounting',
+    guarantee: 'Signed postings sum to 0',
+    detail:
+      'Persists the immutable transaction, both balanced postings, the updated balance cache, and the idempotency record atomically. Reversals append compensating entries rather than mutating history.',
+  },
+  {
+    label: 'PostgreSQL Outbox',
+    role: 'Events',
+    guarantee: 'Zero dual-write gap',
+    detail:
+      'Writes the LedgerTransactionPosted event in the same database transaction as the journal commit, while a scheduled reconciliation job verifies cached balances against journal history.',
+  },
+];
 ---
 
 <ProjectLayout
@@ -17,6 +56,8 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
       cannot be edited after it posts.
     </p>
   </section>
+
+  <ArchitectureFlow title="Transfer Posting Flow" nodes={flowNodes} />
 
   <section class="mb-12">
     <h2 class="text-2xl font-bold text-zinc-100 mb-4">What it does</h2>

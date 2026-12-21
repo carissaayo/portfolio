@@ -1,5 +1,37 @@
 ---
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
+import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
+
+const flowNodes = [
+  {
+    label: 'gRPC Client',
+    role: 'Transport',
+    guarantee: 'Typed RPC interface',
+    detail:
+      'Sends key-value reads and writes over gRPC. If a follower receives a write, it rejects or points callers toward the current Raft leader.',
+  },
+  {
+    label: 'Raft Leader',
+    role: 'Ordering',
+    guarantee: 'Leader-only writes',
+    detail:
+      'Appends client commands to its durable consensus log under the current term and broadcasts AppendEntries to peers.',
+  },
+  {
+    label: 'Majority Quorum',
+    role: 'Consensus',
+    guarantee: '2-of-3 commit rule',
+    detail:
+      'An entry commits only once replicated to a majority of nodes. Log compaction and snapshots let lagging or restarted followers catch up cleanly.',
+  },
+  {
+    label: 'go-durable-kv',
+    role: 'State Machine',
+    guarantee: 'WAL + atomic snapshots',
+    detail:
+      'Committed Raft entries apply to the embedded go-durable-kv engine, preserving CRC32-verified WAL durability and fast startup replay on each node.',
+  },
+];
 ---
 
 <ProjectLayout
@@ -17,6 +49,8 @@ import ProjectLayout from '../../layouts/ProjectLayout.astro';
       and a majority required before a write is committed.
     </p>
   </section>
+
+  <ArchitectureFlow title="Replication Flow" nodes={flowNodes} />
 
   <section class="mb-12">
     <h2 class="text-2xl font-bold text-zinc-100 mb-4">What it does</h2>

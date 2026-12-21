@@ -4,17 +4,32 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
-        mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace'],
+        sans: [
+          '"Plus Jakarta Sans"',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
+        mono: [
+          '"JetBrains Mono"',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'Monaco',
+          'Consolas',
+          'monospace',
+        ],
       },
       animation: {
-        'fade-in': 'fade-in 0.8s ease-out forwards',
-        'fade-in-delay': 'fade-in 0.8s ease-out 0.2s forwards',
-        'fade-in-delay-2': 'fade-in 0.8s ease-out 0.4s forwards',
+        'fade-in': 'fade-in 0.7s ease-out forwards',
+        'fade-in-delay': 'fade-in 0.7s ease-out 0.15s forwards',
+        'fade-in-delay-2': 'fade-in 0.7s ease-out 0.3s forwards',
       },
       keyframes: {
         'fade-in': {
-          from: { opacity: '0', transform: 'translateY(16px)' },
+          from: { opacity: '0', transform: 'translateY(14px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
         },
       },
